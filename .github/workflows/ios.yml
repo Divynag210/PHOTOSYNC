@@ -7,8 +7,8 @@ on:
 
 jobs:
   ios:
-    # Expo SDK 58 needs Xcode 26.4 or newer.
-    runs-on: macos-26
+    # Expo SDK 58 needs Xcode 26.4 or newer. Intel runner: the arm64 ones are short of capacity.
+    runs-on: macos-26-intel
     defaults:
       run:
         working-directory: personal-photo-sync/mobile
