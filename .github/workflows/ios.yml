@@ -3,14 +3,15 @@ name: iOS build
 on:
   workflow_dispatch:
   push:
-    paths: ['mobile/**', '.github/workflows/ios.yml']
+    paths: ['personal-photo-sync/mobile/**', '.github/workflows/ios.yml']
 
 jobs:
   ios:
-    runs-on: macos-15
+    # Expo SDK 58 needs Xcode 26.4 or newer.
+    runs-on: macos-26
     defaults:
       run:
-        working-directory: mobile
+        working-directory: personal-photo-sync/mobile
     steps:
       - uses: actions/checkout@v4
 
@@ -18,7 +19,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: mobile/package-lock.json
+          cache-dependency-path: personal-photo-sync/mobile/package-lock.json
 
       - run: npm ci
       - run: npm run typecheck
@@ -27,11 +28,11 @@ jobs:
       # Generates mobile/ios from app.json and runs pod install.
       - run: npx expo prebuild --platform ios --no-install --clean
       - run: pod install
-        working-directory: mobile/ios
+        working-directory: personal-photo-sync/mobile/ios
 
       # Unsigned device build. Re-sign it on your own computer (see docs/IOS.md) to install it.
       - name: Build
-        working-directory: mobile/ios
+        working-directory: personal-photo-sync/mobile/ios
         run: |
           set -o pipefail
           WORKSPACE=$(ls -d *.xcworkspace | head -1)
@@ -47,4 +48,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: PhotoSync-unsigned-ipa
-          path: mobile/PhotoSync-unsigned.ipa
+          path: personal-photo-sync/mobile/PhotoSync-unsigned.ipa

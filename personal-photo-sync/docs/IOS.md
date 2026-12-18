@@ -17,7 +17,7 @@ Pairing, date selection and backup work as described in [ANDROID.md](ANDROID.md#
 
 ## Build without a Mac (GitHub Actions)
 
-`.github/workflows/ios.yml` builds the app on a GitHub macOS runner. Push the repository to GitHub, open
+`.github/workflows/ios.yml`, at the top of the repository, builds the app on a GitHub macOS runner. Push the repository to GitHub, open
 **Actions > iOS build > Run workflow**, then download the `PhotoSync-unsigned-ipa` artifact.
 
 The `.ipa` is **unsigned**, so it will not install as it is. Sign and install it from Windows with
