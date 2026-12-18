@@ -1,0 +1,2 @@
+# This project holds passwords and source code: never serve it over the web.
+Require all denied
